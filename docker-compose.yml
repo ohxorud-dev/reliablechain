@@ -1,0 +1,34 @@
+services:
+  app:
+    build:
+      target: app
+    container_name: estatechain-app
+    hostname: app
+    ports:
+      - "50939:50939/tcp"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URI: mongodb://estatechain:PLEASECHANGEME@db:27017/estatechain?replicaSet=myRS
+      NONCE_BITS: 24
+
+  db:
+    image: mongo:8.2.1
+    container_name: estatechain-db
+    hostname: db
+    volumes:
+      - "mongodb_data:/data/db"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: estatechain
+      MONGO_INITDB_ROOT_PASSWORD: PLEASECHANGEME
+      MONGO_INITDB_DATABASE: estatechain
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongo mongo:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 3s
+
+volumes:
+  mongodb_data:

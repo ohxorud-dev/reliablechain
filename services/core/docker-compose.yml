@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mongo:8.2.1
+    container_name: estatechain-testdb
+    hostname: db
+    ports:
+      - "27017:27017/tcp"
+    volumes:
+      - "mongodb_data:/data/db"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: estatechain
+      MONGO_INITDB_ROOT_PASSWORD: PLEASECHANGEME
+      MONGO_INITDB_DATABASE: estatechain
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongo mongo:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 3s #TODO: Change me
+
+volumes:
+  mongodb_data:

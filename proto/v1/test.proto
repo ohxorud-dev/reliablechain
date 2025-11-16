@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package test;
+
+option go_package = "generated/proto/v1;test";
+
+service TestService {
+  rpc Test(TestRequest) returns (TestResponse) {}
+}
+
+message TestRequest {}
+message TestResponse {}
